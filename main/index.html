@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gihuhashima313</title>
+    <style>
+        /* リセット・基本設定 */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f8faf9;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --brand-main: #2f855a;
+            --brand-dark: #276749;
+            --brand-line: #00a650;
+            --brand-light: #f0fdf4;
+            --brand-border: #86efac;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", Meiryo, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* メインコンテナ */
+        .container {
+            width: 100%;
+            max-width: 560px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ヘッダー・ロゴ */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-svg {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        /* 自己紹介文 */
+        .bio {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 15px;
+            margin: 0 0 32px 0;
+            padding: 0 8px;
+        }
+
+        /* 各セクション */
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--brand-main);
+            letter-spacing: 0.04em;
+            margin: 0 0 12px 0;
+            padding-left: 10px;
+            border-left: 3px solid var(--brand-main);
+        }
+
+        /* タグ一覧 */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--brand-dark);
+            background-color: var(--brand-light);
+            border: 1px solid #d1fae5;
+            padding: 6px 12px;
+            border-radius: 9999px;
+        }
+
+        /* リンクカード一覧 */
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+            text-align: left;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .link-card:hover {
+            background-color: var(--brand-light);
+            border-color: var(--brand-border);
+        }
+
+        .link-card:active {
+            transform: scale(0.99);
+        }
+
+        .link-card-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--brand-main);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-box svg {
+            display: block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .link-info {
+            min-width: 0;
+        }
+
+        .link-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .link-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .link-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: color 0.2s ease;
+        }
+
+        .link-card:hover .link-action {
+            color: var(--brand-main);
+        }
+
+        .link-action svg {
+            display: block;
+            width: 15px;
+            height: 15px;
+        }
+
+        /* コピー完了フィードバック（初期状態は必ず非表示） */
+        .copy-feedback {
+            display: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: var(--brand-main);
+            padding: 4px 10px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        /* フッター */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* スマートフォン向け余白調整 */
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px;
+            }
+            .container {
+                padding: 32px 20px;
+                border-radius: 16px;
+            }
+            .bio {
+                text-align: left;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <!-- 上部ロゴ（添付画像のGihuhashima313＋緑ラインをSVGで再現） -->
+        <header class="header">
+            <svg class="logo-svg" width="320" height="80" viewBox="0 0 360 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gihuhashima313">
+                <text x="180" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="500" fill="#111827" letter-spacing="0.5">Gihuhashima313</text>
+                <rect x="0" y="60" width="360" height="10" fill="#00a650" rx="2" />
+            </svg>
+        </header>
+
+        <!-- 自己紹介文 -->
+        <p class="bio">
+            はじめまして、Gihuhashima313と申します。主にMirahezeをはじめとする各種WikiサイトやSNSを中心に活動しています。
+        </p>
+
+        <!-- 趣味・関心セクション -->
+        <section class="section" aria-labelledby="heading-interests">
+            <h2 id="heading-interests" class="section-title">趣味・関心 / Interests</h2>
+            <div class="tag-list">
+                <span class="tag">Trains</span>
+                <span class="tag">Miraheze</span>
+                <span class="tag">Roblox</span>
+                <span class="tag">Minecraft</span>
+                <span class="tag">SCP</span>
+                <span class="tag">The backrooms</span>
+            </div>
+        </section>
+
+        <!-- 思想・スタンスセクション -->
+        <section class="section" aria-labelledby="heading-beliefs">
+            <h2 id="heading-beliefs" class="section-title">思想・スタンス / Beliefs &amp; Stance</h2>
+            <div class="tag-list">
+                <span class="tag">Centre-right / 中道右派</span>
+                <span class="tag">Anti-Censorship / 反検閲</span>
+                <span class="tag">Unconditional Accelerationism / 無条件加速主義</span>
+                <span class="tag">Optimism / 楽観主義</span>
+            </div>
+        </section>
+
+        <!-- リンクセクション -->
+        <section class="section" aria-labelledby="heading-links">
+            <h2 id="heading-links" class="section-title">リンク / Links</h2>
+            <div class="link-list">
+
+                <!-- 1. Miraheze -->
+                <a class="link-card" href="https://login.miraheze.org/wiki/User:Gihuhashima313" target="_blank" rel="noopener noreferrer">
+                    <div class="link-card-left">
+                        <div class="icon-box">
+                            <!-- 7つの六角形（蜂の巣・花状） -->
+                            <svg width="20" height="20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                                <!-- 中央 -->
+                                <polygon points="62,50 56,60.4 44,60.4 38,50 44,39.6 56,39.6" opacity="0.6" />
+                                <!-- 上 -->
+                                <polygon points="62,21 56,31.4 44,31.4 38,21 44,10.6 56,10.6" />
+                                <!-- 下 -->
+                                <polygon points="62,79 56,89.4 44,89.4 38,79 44,68.6 56,68.6" />
+                                <!-- 左上 -->
+                                <polygon points="37,35.5 31,45.9 19,45.9 13,35.5 19,25.1 31,25.1" />
+                                <!-- 右上 -->
+                                <polygon points="87,35.5 81,45.9 69,45.9 63,35.5 69,25.1 81,25.1" />
+                                <!-- 左下 -->
+                                <polygon points="37,64.5 31,74.9 19,74.9 13,64.5 19,54.1 31,54.1" />
+                                <!-- 右下 -->
+                                <polygon points="87,64.5 81,74.9 69,74.9 63,64.5 69,54.1 81,54.1" />
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <div class="link-name">Miraheze</div>
+                            <div class="link-sub">User:Gihuhashima313</div>
+                        </div>
+                    </div>
+                    <span class="link-action">
+                        <span>開く</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- 2. X -->
+                <a class="link-card" href="https://x.com/Gihuhasima313" target="_blank" rel="noopener noreferrer">
+                    <div class="link-card-left">
+                        <div class="icon-box">
+                            <!-- X 2023年公式ロゴ -->
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <div class="link-name">X</div>
+                            <div class="link-sub">@Gihuhasima313</div>
+                        </div>
+                    </div>
+                    <span class="link-action">
+                        <span>開く</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- 3. Discord（IDコピーのみ） -->
+                <button type="button" class="link-card copy-card-btn" data-copy-text="@gihuhashima313_wiki" aria-label="DiscordのIDをコピー">
+                    <div class="link-card-left">
+                        <div class="icon-box">
+                            <!-- Discord ロゴ -->
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <div class="link-name">Discord</div>
+                            <div class="link-sub">@gihuhashima313_wiki</div>
+                        </div>
+                    </div>
+                    <span class="link-action copy-label">
+                        <span>コピー</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                    </span>
+                    <span class="copy-feedback">コピーしました</span>
+                </button>
+
+                <!-- 4. Roblox -->
+                <a class="link-card" href="https://www.roblox.com/ja/users/7032064413/profile#!/about" target="_blank" rel="noopener noreferrer">
+                    <div class="link-card-left">
+                        <div class="icon-box">
+                            <!-- Roblox ロゴ（傾いた正方形と中央の穴） -->
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.746 14.376l-4.274-1.14 1.14-4.274 4.274 1.14-1.14 4.274z" />
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <div class="link-name">Roblox</div>
+                            <div class="link-sub">プロフィールページ</div>
+                        </div>
+                    </div>
+                    <span class="link-action">
+                        <span>開く</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- 5. Minecraft（IDコピーのみ） -->
+                <button type="button" class="link-card copy-card-btn" data-copy-text="Gihuhasima313" aria-label="Minecraftのユーザー名をコピー">
+                    <div class="link-card-left">
+                        <div class="icon-box">
+                            <!-- Minecraft ブロック風アイコン -->
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <polygon points="12,2 21,7 12,12 3,7" opacity="0.95" />
+                                <polygon points="3,7 12,12 12,22 3,17" opacity="0.7" />
+                                <polygon points="21,7 12,12 12,22 21,17" opacity="0.45" />
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <div class="link-name">Minecraft</div>
+                            <div class="link-sub">Gihuhasima313</div>
+                        </div>
+                    </div>
+                    <span class="link-action copy-label">
+                        <span>コピー</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                    </span>
+                    <span class="copy-feedback">コピーしました</span>
+                </button>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        &copy; Gihuhashima313 | このサイトはAI(Gemini 4 Hydrogen)を使用して作成されました。
+    </footer>
+
+    <!-- ID・ユーザー名コピー用スクリプト（Discord / Minecraft 独立動作） -->
+    <script>
+        (function () {
+            var buttons = document.querySelectorAll('.copy-card-btn');
+
+            buttons.forEach(function (btn) {
+                var copyLabel = btn.querySelector('.copy-label');
+                var feedback = btn.querySelector('.copy-feedback');
+                var textToCopy = btn.getAttribute('data-copy-text');
+                var timer = null;
+
+                if (!copyLabel || !feedback || !textToCopy) {
+                    return;
+                }
+
+                btn.addEventListener('click', function () {
+                    var textarea = document.createElement('textarea');
+                    textarea.value = textToCopy;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    try {
+                        document.execCommand('copy');
+                        copyLabel.style.display = 'none';
+                        feedback.style.display = 'inline-block';
+                        clearTimeout(timer);
+                        timer = setTimeout(function () {
+                            feedback.style.display = 'none';
+                            copyLabel.style.display = 'inline-flex';
+                        }, 2000);
+                    } catch (err) {
+                        console.error('コピーに失敗しました:', err);
+                    } finally {
+                        document.body.removeChild(textarea);
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
